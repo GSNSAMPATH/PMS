@@ -1,0 +1,160 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FaHome, FaBed, FaUsers, FaCog, FaFileArchive, FaSignOutAlt } from "react-icons/fa";
+
+export default function Sidebar({ open }: { open: boolean }) {
+  const pathname = usePathname();
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  // Auto-open Profile dropdown if user is inside `/admin/dashboard/Profile/*`
+  useEffect(() => {
+    if (pathname.startsWith("/admin/dashboard/Profile")) {
+      setProfileOpen(true);
+    }
+  }, [pathname]);
+
+  const isActive = (path: string) =>
+    pathname === path ? "bg-gray-200 text-black font-semibold" : "";
+
+  const isSubActive = (path: string) =>
+    pathname === path ? "bg-gray-200 text-black font-semibold" : "";
+
+  return (
+    <div
+      className={`fixed top-16 left-0 h-full border-r border-gray-200 bg-white z-40 transition-all duration-300
+        ${open ? "w-64" : "w-0 overflow-hidden"}
+      `}
+    >
+      <div className="flex flex-col mt-4 px-4 text-gray-600">
+
+        {/* Dashboard */}
+        <Link
+          href="/admin/dashboard"
+          className={`p-3 flex items-center gap-3 hover:bg-gray-100 rounded ${isActive("/admin/dashboard")}`}
+        >
+          <FaHome /> Dashboard
+        </Link>
+
+        {/* Profile Section */}
+        <button
+          onClick={() => setProfileOpen(!profileOpen)}
+          className="p-3 flex items-center justify-between hover:bg-gray-100 rounded"
+        >
+          <span className="flex items-center gap-3 font-bold">
+            <FaFileArchive /> Profile
+          </span>
+          <span
+            className={`transition-transform ${
+              profileOpen ? "rotate-180" : "rotate-0"
+            }`}
+          >
+            ▼
+          </span>
+        </button>
+
+        {/* Submenu */}
+        {profileOpen && (
+          <div className="ml-8 mt-1 flex flex-col gap-2 text-sm text-gray-700 font-semibold">
+
+            <Link
+              href="/admin/dashboard/Profile/hotel"
+              className={`p-2 hover:bg-gray-100 rounded-xl 
+              ${isSubActive("/admin/dashboard/Profile/hotel")}`}
+            >
+              Hotel
+            </Link>
+
+            <Link
+              href="/admin/dashboard/Profile/room"
+              className={`p-2 hover:bg-gray-100 rounded-xl 
+              ${isSubActive("/admin/dashboard/Profile/room")}`}
+            >
+              Rooms
+            </Link>
+
+            <Link
+              href="/admin/dashboard/Profile/room_type"
+              className={`p-2 hover:bg-gray-100 rounded-xl 
+              ${isSubActive("/admin/dashboard/Profile/room_type")}`}
+            >
+              Room Types
+            </Link>
+
+            <Link
+              href="/admin/dashboard/Profile/amenity"
+              className={`p-2 hover:bg-gray-100 rounded-xl 
+              ${isSubActive("/admin/dashboard/Profile/amenity")}`}
+            >
+              Amenities
+            </Link>
+
+            <Link
+              href="/admin/dashboard/Profile/staff"
+              className={`p-2 hover:bg-gray-100 rounded-xl 
+              ${isSubActive("/admin/dashboard/Profile/staff")}`}
+            >
+              Staff
+            </Link>
+
+            <Link
+              href="/admin/dashboard/Profile/mealplan"
+              className={`p-2 hover:bg-gray-100 rounded-xl 
+              ${isSubActive("/admin/dashboard/Profile/mealplan")}`}
+            >
+              Meal Plan
+            </Link>
+
+            {/* <Link
+              href="/profile/payment"
+              className={`p-2 hover:bg-gray-100 rounded-xl 
+              ${isSubActive("/profile/payment")}`}
+            >
+              Payment
+            </Link> */}
+
+            <Link
+              href="/admin/dashboard/Profile/bookingsorce"
+              className={`p-2 hover:bg-gray-100 rounded-xl 
+              ${isSubActive("/admin/dashboard/profile/bookingsorce")}`}
+            >
+              BookingSource
+            </Link>
+          </div>
+        )}
+
+        {/* Rooms */}
+        <Link
+          href="/admin/calender"
+          className={`p-3 flex items-center gap-3 hover:bg-gray-100 rounded ${isActive("/admin/calender")}`}
+        >
+          <FaBed />calender
+        </Link>
+
+        {/* Guests */}
+        <Link
+          href="/guests"
+          className={`p-3 flex items-center gap-3 hover:bg-gray-100 rounded ${isActive("/guests")}`}
+        >
+          <FaUsers /> Guests
+        </Link>
+
+        {/* Settings */}
+        <Link
+          href="/settings"
+          className={`p-3 flex items-center gap-3 hover:bg-gray-100 rounded ${isActive("/settings")}`}
+        >
+          <FaCog /> Settings
+        </Link>
+        <Link
+          href="/"
+          className={`p-3 flex items-center gap-3 hover:bg-gray-100 rounded ${isActive("/")}`}
+        >
+          <FaSignOutAlt /> Logout
+        </Link>
+      </div>
+    </div>
+  );
+}
