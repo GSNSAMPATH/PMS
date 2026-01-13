@@ -13,6 +13,7 @@ import { useFetchData } from "@/app/hooks/useFetchData";
 import { useCreateBooking } from "@/app/hooks/useCreateBooking";
 import { buildBookingPayload } from "@/app/login/utils/bookingPayload";
 import BookingButton from "@/app/components/BookingButton";
+import { usePopup } from "@/app/components/PopupContext";
 
 
 const Section = ({ title, children }: any) => (
@@ -56,15 +57,7 @@ export default function BookingScreen() {
   const [totalAdvance, setTotalAdvance] = useState(0);
   const [status, setStatus] = useState(""); // e.g., "Confirmed", "Checking"
   const [bookingId, setBookingId] = useState<number | null>(null);
-
-
-
-
-const [toast, setToast] = useState<{
-  visible: boolean;
-  bookingRef?: string;
-  totalAmount?: number;
-}>({ visible: false });
+  const { showInvoice } = usePopup()!; // ✅ note the "!" at the end
 
 
 const { createBooking } = useCreateBooking();
@@ -97,23 +90,73 @@ const submitBooking = async () => {
 
     const result = await createBooking(payload);
 
+    console.log("Result:", result);
+
     setBookingId(result.bookingId);
-    setStatus(result.status); // "Confirmed"
+    const nights =
+      (new Date(result.checkoutDate).getTime() -
+        new Date(result.checkinDate).getTime()) /
+      (1000 * 60 * 60 * 24);
 
-    setToast({
-      visible: true,
-      bookingRef: result.bookingRef,
-      totalAmount: result.totalAmount,
+      console.log("Nights:", nights);
+
+
+    const roomTotal = selectedRooms.reduce(
+      (sum, r) => sum + (r.pricePerNight || 0) * nights,
+      0
+    );
+
+    const totalGuests = adults + children;
+
+      const selectedMealPlan = mealPlans.find(
+    (m: any) => m.mealPlanId === Number(selectedMealPlanId)
+  );
+    const mealTotal = selectedMealPlan
+      ? selectedMealPlan.price * totalGuests * nights
+      : 0;
+
+      console.log("Selected Meal Plan:", selectedMealPlan);
+      
+    const addonTotal = selectedAddons.reduce(
+      (sum, a) =>
+        a.chargeType === "PerNight"
+          ? sum + a.price * nights
+          : sum + a.price,
+      0
+    );
+
+     console.log("Addon Total:", addonTotal);
+
+
+    showInvoice({
+      booking: {
+        bookingRef: result.bookingRef,
+        guestName: result.name,
+        checkin: result.checkinDate,
+        checkout: result.checkoutDate,
+        subInvoiceNumber: result.subInvoiceNumber, // 🔥 FIXED
+        totalNights: nights,
+        roomNumbers: selectedRooms.map(r => r.roomNumber).join(", "),
+        roomTotal,
+        mealTotal,
+        addonTotal,
+        totalAmount: result.totalAmount,
+      },
+
+      payments: [
+        {
+          method: result.method,
+          amount: result.amount,
+          status: "paid",
+          paymentDate: result.paymentDate,
+        },
+      ],
     });
-
-    alert("Booking successful" + result.bookingRef + result.totalAmount);
-    handleReset();
-
 
     
   } catch (err) {
     console.error(err);
-    alert("Booking failed");
+    
   }
 };
 
@@ -322,6 +365,7 @@ const addSelectedRoom = (roomId: string) => {
 };
 
 const totalGuests = adults + children;
+
 
 
 useEffect(() => {
@@ -984,11 +1028,6 @@ const checkoutPayload = {
         )}
         </div>
         
-   
-
-       
-
-
         {/* ACTIONS */}
  
         <div className="flex justify-end gap-4 pt-6">
@@ -999,14 +1038,27 @@ const checkoutPayload = {
           Reset
         </Button>
 
-        <BookingButton
-          status={status}
-          bookingId={bookingId}
-          checkoutPayload={checkoutPayload}   // 👈 THIS IS NEW
-          onSave={handleSave}
-          onStatusUpdate={(s) => setStatus(s)}
-        />
-
+<BookingButton
+  status={status}
+  bookingId={bookingId}
+  checkoutPayload={checkoutPayload}
+  guest={guest}
+  totalAmount={totalAmount}
+  paymentMethod={paymentMethod}
+  paidAmount={paidAmount}
+  paymentType={paymentType}
+  selectedRooms={selectedRooms}
+  selectedMealPlan={selectedMealPlan}
+  selectedAddons={selectedAddons}
+  nights={nights}
+  totalGuests={adults + children}
+  onSave={handleSave}
+  onStatusUpdate={setStatus}
+  onCheckoutSuccess={(invoiceData) => {
+    // ✅ Directly pass the data from BookingButton
+    showInvoice(invoiceData);
+  }}
+/>
 
         </div>
         </Section>
@@ -1017,3 +1069,5 @@ const checkoutPayload = {
     </div>
   );
 }
+
+

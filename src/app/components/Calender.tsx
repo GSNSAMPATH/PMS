@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 
 /* ---------------- TYPES ---------------- */
 type BookingStatus =
@@ -47,9 +48,9 @@ const iso = (d: Date) => d.toISOString().split("T")[0];
 
 /* ---------------- STYLES ---------------- */
 const bookingColor = (s: BookingStatus) => {
-  if (s === "confirmed") return "bg-sky-400 border-sky-700";
-  if (s === "arrived" || s === "checkedin") return "bg-green-400 border-green-700";
-  if (s === "checkedout") return "bg-red-400 border-red-700";
+  if (s === "confirmed") return "bg-sky-400/60 border-sky-500";
+  if (s === "arrived" || s === "checkedin") return "bg-green-400/60 border-green-500";
+  if (s === "checkedout") return "bg-red-400/60 border-red-500";
   return "bg-orange-400";
 };
 
@@ -146,9 +147,9 @@ export default function BookingCalendar() {
         <div className="flex items-center justify-between px-4 py-3 border-indigo-500 bg-white w-full flex-4">
           <button onClick={() =>
             setCurrent(new Date(current.getFullYear(), current.getMonth() - 1, 1))
-          }>◀</button>
+          }><FaChevronLeft/></button>
 
-          <div className="flex gap-3">
+          <div className="flex gap-3 text-[14px] font-semibold">
             <select
               value={current.getMonth()}
               onChange={(e) =>
@@ -174,45 +175,57 @@ export default function BookingCalendar() {
 
           <button onClick={() =>
             setCurrent(new Date(current.getFullYear(), current.getMonth() + 1, 1))
-          }>▶</button>
+          }><FaChevronRight/></button>
         </div>
       </div>
       <div className=" text-gray-800 p-6">
-        <div className="bg-white pb-10 p-6 rounded-xl">
+        <div className=" pb-10 space-y-1 ">
 
 
 
         {/* ---------- GRID HEADER ---------- */}
-        <div className="grid bg-indigo-50 border-b text-sm border-indigo-500"
+        <div className="grid bg-white py-2 text-sm rounded-xl "
           style={{ gridTemplateColumns: "80px 115px 110px 1fr" }}>
   
-          <div className="col-span-31 text-center py-2 font-medium">
+          <div className="col-span-31 text-center py-2 font-medium ">
             {current.toLocaleString("default", { month: "long" })}
           </div>
-          
-          <div className="p-2 font-semibold border-r">Number</div>
-          <div className="p-2 font-semibold border-r">Type</div>
-          <div className="p-2 font-semibold border-r">Status</div>
-
-          <div className="grid grid-cols-31 text-center text-xs">
-            {days.map((d) => (
-              <div key={iso(d)} className="py-2 border-l border-t border-gray-400">
-                {String(d.getDate()).padStart(2, "0")}
-              </div>
-            ))}
-          </div>
         </div>
+        <div className="grid text-sm bg-white rounded-xl py-2 text-right "
+          style={{ gridTemplateColumns: "80px 115px 110px 1fr" }}>
+          <div className="p-2 font-semibold border-r border-gray-300">Room No</div>
+          <div className="p-2 font-semibold border-r border-gray-300">Type</div>
+          <div className="p-2 font-semibold border-r border-gray-300">Status</div>
+      <div className="grid grid-cols-31 text-center text-xs">
+        {days.map((d) => {
+          const isWeekend = d.getDay() === 0 || d.getDay() === 6;
+
+          return (
+            <div
+              key={iso(d)}
+              className={`py-2 border-l border-gray-200 ${
+                isWeekend ? "text-red-500 font-semibold" : "text-gray-700"
+              }`}
+            >
+              {String(d.getDate()).padStart(2, "0")}
+            </div>
+          );
+        })}
+      </div>
+ 
+          </div>
+        
 
         {/* ---------- ROOMS ---------- */}
         {rooms.map((room) => (
           <div key={room.number}
-            className="relative grid border-b  text-gray-200"
+            className="relative grid border-b bg-white rounded-xl text-gray-200"
             style={{ gridTemplateColumns: "80px 110px 115px 1fr" }}>
 
-            <div className="p-2 text-gray-500 border-r">{room.number}</div>
+            <div className="p-2 text-gray-500 border-r border-gray-300">{room.number}</div>
             <div className="p-2 text-gray-500 ">{room.type}</div>
 
-            <div className="flex items-center gap-2 text-gray-500 border-r">
+            <div className="flex items-center gap-2 text-gray-500 border-r border-gray-300">
               <span className={`w-2 h-10 rounded-full ${statusBar(room.status)}`} />
               {room.status}
             </div>
@@ -258,7 +271,7 @@ export default function BookingCalendar() {
               return (
                 <div
                   key={i}
-                  className={`absolute top-2 h-[45px] text-white border border-l-7 border-gray-200 text-xs px-2 flex items-center ${bookingColor(
+                  className={`absolute top-2 h-[45px] text-black border border-l-7 border-gray-200 text-xs px-2 flex items-center ${bookingColor(
                     b.status
                   )}`}
                   style={{

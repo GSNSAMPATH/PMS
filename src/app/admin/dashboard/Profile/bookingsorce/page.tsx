@@ -253,7 +253,7 @@ export default function BookingSourceProfilePage() {
           </section>
 
           {/* TABLE */}
-          <section className="p-8 bg-white mt-8 rounded-xl">
+          <section className="mt-8 rounded-xl">
             <Table>
               <TableHeader>
                 <TableRow className="bg-gray-100">
@@ -276,17 +276,22 @@ export default function BookingSourceProfilePage() {
                     <TableCell>{s.whoPays}</TableCell>
                     <TableCell>{s.paymentTiming}</TableCell>
                     <TableCell>{s.commissionPercent}%</TableCell>
-                    <TableCell className="flex justify-center gap-3">
-                      <Button size="sm" onClick={() => handleEdit(s)}>
-                        <FaEdit />
+                    <TableCell className="flex justify-center gap-4">
+                      <Button 
+                      size="sm" 
+                      variant="outline" 
+                      onClick={() => handleEdit(s)}
+                      className="rounded-xl"
+                    >
+                      <FaEdit className="text-gray-800 text-[14px]"/>
                       </Button>
                       <Button
                         size="sm"
                         variant="outline"
                         onClick={() => handleDelete(s.id)}
-                        className="bg-red-600 text-white"
+                        className="rounded-xl"
                       >
-                        <FaTrash />
+                        <FaTrash className="text-red-500 text-[14px]"/>
                       </Button>
                     </TableCell>
                   </TableRow>

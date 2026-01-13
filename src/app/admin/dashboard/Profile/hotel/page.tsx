@@ -157,7 +157,7 @@ export default function Hotel() {
       {/* Buttons */}
       <div className="flex justify-end gap-4 mt-8">
         <Button variant="borderBlue" size="md" onClick={handleReset} className="bg-gray-100 ">Reset</Button>
-        <Button size="md" onClick={handleUpdate} className="bg-blue-400">Save</Button>
+        <Button size="md" onClick={handleUpdate} className="bg-gray-800">Save</Button>
       </div>
       </section>
     </div>

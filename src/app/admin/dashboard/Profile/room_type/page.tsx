@@ -254,14 +254,14 @@ const showAlert = (type: any, message: string) => {
             <Button variant="borderBlue" onClick={handleReset} className="bg-gray-100">
               Reset
             </Button>
-            <Button onClick={handleSave} className="bg-blue-400 text-white">{roomId ? "Update" : "Save"}</Button>
+            <Button onClick={handleSave} className="bg-gray-800 text-white">{roomId ? "Update" : "Save"}</Button>
           </div>
         </section>
 
         {/* =============================== */}
         {/*        ROOM TABLE LIST          */}
         {/* =============================== */}
-        <section className="p-8 bg-white mt-8 rounded-xl">
+        <section className="mt-8 rounded-xl">
           <h2 className="text-xl font-semibold mb-6">Room Type List</h2>
 
           <Table>
@@ -300,11 +300,11 @@ const showAlert = (type: any, message: string) => {
                     <TableCell className="text-center flex justify-center gap-4">
                       <Button
                         onClick={() => handleEdit(room)}
-                        size="sm" variant="outline" className="rounded-full bg-yellow-500">
-                        <FaEdit className="text-white" />
+                        size="sm" variant="outline" className="rounded-xl">
+                        <FaEdit className="text-gray-800 text-[14px]" />
                       </Button>
-                      <Button size="sm" variant="outline" className="rounded-full bg-red-600">
-                        <FaTrash className="text-white" />
+                      <Button size="sm" variant="outline" className="rounded-xl">
+                        <FaTrash className="text-red-500 text-[14px]" />
                       </Button>
                     </TableCell>
                   </TableRow>

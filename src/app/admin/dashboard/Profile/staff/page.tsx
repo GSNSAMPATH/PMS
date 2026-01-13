@@ -222,14 +222,14 @@ export default function StaffPage() {
           <Button variant="borderBlue" onClick={resetForm} className="bg-gray-100">
             Reset
           </Button>
-          <Button onClick={handleSave} className="bg-blue-500 text-white">
+          <Button onClick={handleSave} className="bg-gray-800 text-white">
             {staffId ? "Update" : "Save"}
           </Button>
         </div>
       </section>
 
       {/* STAFF LIST */}
-        <section className=" p-8 bg-white mt-8 rounded-xl">
+        <section className="mt-8 rounded-xl">
         <h2 className="text-xl font-semibold mb-6">Staff Members</h2>
             
           <Table>
@@ -267,13 +267,13 @@ export default function StaffPage() {
                     <TableCell className="text-center flex justify-center gap-4">
                       <Button
                         onClick={() => handleEdit(s)}
-                        size="sm" variant="outline" className="rounded-full bg-yellow-400">
-                        <FaEdit className="text-white" />
+                        size="sm" variant="outline" className="rounded-xl">
+                        <FaEdit className="text-gray-800 text-[14px]" />
                       </Button>
                       <Button
                         onClick={() => handleDelete(s)} 
-                        size="sm" variant="outline" className="rounded-full bg-red-600">
-                        <FaTrash className="text-white" />
+                        size="sm" variant="outline" className="rounded-xl">
+                        <FaTrash className="text-red-500 text-[14px]" />
                       </Button>
                     </TableCell>
                 </TableRow>

@@ -2,13 +2,16 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { FaHome, FaBed, FaUsers, FaCog, FaFileArchive, FaSignOutAlt } from "react-icons/fa";
+
 
 export default function Sidebar({ open }: { open: boolean }) {
   const pathname = usePathname();
   const [profileOpen, setProfileOpen] = useState(false);
 
+
+    const router = useRouter();
   // Auto-open Profile dropdown if user is inside `/admin/dashboard/Profile/*`
   useEffect(() => {
     if (pathname.startsWith("/admin/dashboard/Profile")) {
@@ -21,6 +24,19 @@ export default function Sidebar({ open }: { open: boolean }) {
 
   const isSubActive = (path: string) =>
     pathname === path ? "bg-gray-200 text-black font-semibold" : "";
+
+    const handleLogout = () => {
+    // 🔐 Clear auth (adjust based on your system)
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    // If cookie-based auth
+    document.cookie = "token=; Max-Age=0; path=/";
+
+    // 🚀 Redirect to login
+    router.replace("/");
+  };
+
 
   return (
     <div
@@ -118,7 +134,7 @@ export default function Sidebar({ open }: { open: boolean }) {
             <Link
               href="/admin/dashboard/Profile/bookingsorce"
               className={`p-2 hover:bg-gray-100 rounded-xl 
-              ${isSubActive("/admin/dashboard/profile/bookingsorce")}`}
+              ${isSubActive("/admin/dashboard/Profile/bookingsorce")}`}
             >
               BookingSource
             </Link>
@@ -135,8 +151,8 @@ export default function Sidebar({ open }: { open: boolean }) {
 
         {/* Guests */}
         <Link
-          href="/guests"
-          className={`p-3 flex items-center gap-3 hover:bg-gray-100 rounded ${isActive("/guests")}`}
+          href="/admin/guests"
+          className={`p-3 flex items-center gap-3 hover:bg-gray-100 rounded ${isActive("/admin/guests")}`}
         >
           <FaUsers /> Guests
         </Link>
@@ -148,12 +164,12 @@ export default function Sidebar({ open }: { open: boolean }) {
         >
           <FaCog /> Settings
         </Link>
-        <Link
-          href="/"
-          className={`p-3 flex items-center gap-3 hover:bg-gray-100 rounded ${isActive("/")}`}
+        <button
+          onClick={handleLogout}
+          className="p-3 flex items-center gap-3 hover:bg-red-100 rounded text-red-600"
         >
           <FaSignOutAlt /> Logout
-        </Link>
+        </button>
       </div>
     </div>
   );

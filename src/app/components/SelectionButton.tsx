@@ -112,19 +112,19 @@ export default function SelectionDropdown({
         onClick={() => setOpen(!open)}
         className="
           flex items-center gap-2 
-          bg-white 
-          px-3 py-1.5 
+          px-4 py-2 
           rounded-full
           font-inter 
           shadow-sm 
-          text-[12px] font-medium 
+          text-[12px] font-semibold
           border border-gray-200
           hover:shadow-md 
           transition
+          bg-gray-100
         "
       >
         {selectedLabel}
-        <FaChevronDown size={12} className="text-gray-700" />
+        <FaChevronDown size={12} className="text-gray-700 border border-gray-300 rounded-full py-1 h-5 w-5" />
       </button>
 
       {/* Dropdown LIST */}

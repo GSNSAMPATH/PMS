@@ -242,14 +242,14 @@ export default function MealPlanPage() {
               <Button variant="borderBlue" onClick={handleReset}>
                 Reset
               </Button>
-              <Button onClick={handleSave} className="bg-blue-500 text-white">
+              <Button onClick={handleSave} className="bg-gray-800 text-white">
                 {mealPlanId ? "Update" : "Save"}
               </Button>
             </div>
           </section>
 
           {/* TABLE */}
-          <section className="p-8 bg-white mt-8 rounded-xl">
+          <section className="mt-8 rounded-xl">
             <h2 className="text-xl font-semibold mb-6">Meal Plan List</h2>
 
             <Table>
@@ -277,18 +277,18 @@ export default function MealPlanPage() {
                           onClick={() => handleEdit(item)}
                           size="sm"
                           variant="outline"
-                          className="rounded-full bg-yellow-500"
+                          className="rounded-xl"
                         >
-                          <FaEdit className="text-white" />
+                          <FaEdit className="text-gray-800 text-[14px]" />
                         </Button>
 
                         <Button
                           onClick={() => handleDelete(item.mealPlanId)}
                           size="sm"
                           variant="outline"
-                          className="rounded-full bg-red-600"
+                          className="rounded-xl"
                         >
-                          <FaTrash className="text-white" />
+                          <FaTrash className="text-red-500 text-[14px]" />
                         </Button>
                       </TableCell>
                     </TableRow>

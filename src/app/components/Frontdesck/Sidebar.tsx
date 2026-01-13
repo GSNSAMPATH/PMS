@@ -2,13 +2,14 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { FaHome, FaBed, FaUsers, FaCog, FaFileArchive, FaCalendar, FaSignOutAlt } from "react-icons/fa";
 import { FaB, FaR } from "react-icons/fa6";
 
 export default function Sidebar({ open }: { open: boolean }) {
   const pathname = usePathname();
   const [profileOpen, setProfileOpen] = useState(false);
+  const router = useRouter();
 
   // Auto-open Profile dropdown if user is inside `/admin/dashboard/Profile/*`
   useEffect(() => {
@@ -22,6 +23,18 @@ export default function Sidebar({ open }: { open: boolean }) {
 
   const isSubActive = (path: string) =>
     pathname === path ? "bg-gray-200 text-black font-semibold" : "";
+
+    const handleLogout = () => {
+    // 🔐 Clear auth (adjust based on your system)
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    // If cookie-based auth
+    document.cookie = "token=; Max-Age=0; path=/";
+
+    // 🚀 Redirect to login
+    router.replace("/");
+  }
 
   return (
     <div
@@ -141,18 +154,12 @@ export default function Sidebar({ open }: { open: boolean }) {
         </Link>
 
         {/* Settings */}
-        <Link
-          href="/login"
-          className={`p-3 flex items-center gap-3 hover:bg-gray-100 rounded ${isActive("/settings")}`}
+        <button
+          onClick={handleLogout}
+          className="p-3 flex items-center gap-3 hover:bg-red-100 rounded text-red-600"
         >
-          {/* <FaCog /> Settings
-        </Link>
-          <Link
-          href="/"
-          className={`p-3 flex items-center gap-3 hover:bg-gray-100 rounded ${isActive("/")}`}
-        > */}
           <FaSignOutAlt /> Logout
-        </Link>
+        </button>
       </div>
     </div>
   );

@@ -82,12 +82,12 @@ const sizeClasses: Record<Size, string> = {
 
 // ⭐ NEW — Border color styles
 const variantClasses: Record<Variant, string> = {
-  primary: "bg-blue-600 text-white hover:bg-blue-700",
+  primary: "bg-gray-800 text-white hover:bg-gray-800",
   secondary: "bg-gray-200 text-gray-700 hover:bg-gray-300",
   outline: "border border-gray-400 text-gray-800 hover:bg-gray-100",
 
   // ▶ NEW BORDER COLOR VARIANTS
-  borderBlue: "border border-blue-500 text-blue-600 hover:bg-blue-50",
+  borderBlue: "border border-gray-500 text-gray-600 hover:bg-gray-50",
   borderRed: "border border-red-500 text-red-600 hover:bg-red-50",
   borderGreen: "border border-green-500 text-green-600 hover:bg-green-50",
   borderYellow: "border border-yellow-500 text-yellow-600 hover:bg-yellow-50",

@@ -188,6 +188,7 @@ export default function FrontOfficeDashboard() {
             <th className="text-left px-4 py-2">Check-In</th>
             <th className="text-left px-4 py-2">Check-Out</th>
             <th className="text-left px-4 py-2">Room Type</th>
+            <th className="text-left px-4 py-2">Status</th>
             <th className="text-left px-4 py-2">Due Amount</th>
             <th className="text-left px-4 py-2">Action</th>
           </tr>
@@ -206,6 +207,7 @@ export default function FrontOfficeDashboard() {
               <td className="px-4 py-3">{b.checkIn}</td>
               <td className="px-4 py-3">{b.checkOut || "-"}</td>
               <td className="px-4 py-3">{b.roomType}</td>
+              <td className="px-4 py-3"><p className="bg-green-200 p-1 px-2.5 text-[12px] text-green-500 rounded-full">checkIn</p></td>
               <td className="px-4 py-3 font-medium">Rs.{b.total}</td>
               <td className="px-4 py-3 rounded-r-xl">
                 <button className="bg-red-100 text-red-600 px-3 py-1 rounded-md text-xs font-semibold">
